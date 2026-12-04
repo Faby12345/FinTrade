@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import tkinter as tk
 
 from . import theme
@@ -27,8 +28,8 @@ class FinTradeApp:
         self.root.configure(background=theme.WINDOW_BACKGROUND)
 
         self.trading_client = TradingClient(
-            host="127.0.0.1",
-            port=9090,
+            host=os.environ.get("FINTRADE_SERVER_HOST", "127.0.0.1"),
+            port=int(os.environ.get("FINTRADE_SERVER_PORT", "9090")),
         )
         self.authentication_service = AuthenticationService(
             self.trading_client
