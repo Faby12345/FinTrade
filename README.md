@@ -37,13 +37,13 @@ sequenceDiagram
     participant T as Settlement service
 
     C->>S: PLACE_ORDER (JSON line)
-    S->>D: Validate account, stock, funds/shares; save order
+    S->>D: Validate account, stock, funds and shares, then save order
     S-->>C: Order response
     S->>Q: Enqueue accepted order
     Q->>M: Deliver order
     M->>M: Match compatible buy/sell orders for the stock
     M->>T: Matched quantity and execution price
-    T->>D: Update balances, positions, order fills; record trade
+    T->>D: Update balances, positions and order fills, then record trade
 ```
 
 Orders are saved before being queued. The matching engine processes incoming orders asynchronously; an accepted order can remain open until a compatible opposite order arrives. Active orders are restored to the engine on server startup.
